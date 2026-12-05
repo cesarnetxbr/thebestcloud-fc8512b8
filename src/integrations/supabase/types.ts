@@ -3203,6 +3203,7 @@ export type Database = {
           name: string
           notes: string | null
           phone: string
+          quote_id: string | null
           status: string
           support_option: string
           technical_notes: string | null
@@ -3226,6 +3227,7 @@ export type Database = {
           name: string
           notes?: string | null
           phone: string
+          quote_id?: string | null
           status?: string
           support_option?: string
           technical_notes?: string | null
@@ -3248,6 +3250,7 @@ export type Database = {
           name?: string
           notes?: string | null
           phone?: string
+          quote_id?: string | null
           status?: string
           support_option?: string
           technical_notes?: string | null
@@ -3263,6 +3266,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trial_clients_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
             referencedColumns: ["id"]
           },
           {

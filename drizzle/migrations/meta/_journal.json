@@ -43,6 +43,13 @@
       "when": 1796431635596,
       "tag": "0005_brand_logo_inline",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796431919233,
+      "tag": "0006_trial_creates_draft_quote",
+      "breakpoints": true
     }
   ]
 }
