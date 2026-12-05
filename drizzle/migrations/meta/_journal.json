@@ -22,6 +22,13 @@
       "when": 1794851679630,
       "tag": "0002_tighten_staff_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796430643695,
+      "tag": "0003_tighten_ticket_categories_select",
+      "breakpoints": true
     }
   ]
 }
