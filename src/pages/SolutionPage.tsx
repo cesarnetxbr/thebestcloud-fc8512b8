@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { getSolutionBySlug } from "@/data/solutions";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,6 +12,7 @@ import ConsultantContactDialog from "@/components/ConsultantContactDialog";
 const SolutionPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const solution = getSolutionBySlug(slug || "");
+  usePageTitle(solution ? solution.title : "Solução não encontrada", solution?.heroDescription);
   const [contactOpen, setContactOpen] = useState(false);
 
   if (!solution) {

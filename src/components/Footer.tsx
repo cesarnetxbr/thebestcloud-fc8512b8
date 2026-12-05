@@ -19,32 +19,32 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-sm mb-4 text-background/90">Segurança</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/solucao/xdr" className="text-background/60 hover:text-accent transition-colors">XDR</Link></li>
-              <li><Link to="/solucao/edr" className="text-background/60 hover:text-accent transition-colors">EDR</Link></li>
-              <li><Link to="/solucao/mdr" className="text-background/60 hover:text-accent transition-colors">MDR</Link></li>
-              <li><Link to="/solucao/dlp" className="text-background/60 hover:text-accent transition-colors">DLP</Link></li>
-              <li><Link to="/solucao/email-security" className="text-background/60 hover:text-accent transition-colors">Segurança de E-mail</Link></li>
-              <li><Link to="/solucao/sat" className="text-background/60 hover:text-accent transition-colors">SAT</Link></li>
+              <li><Link to="/solucao/xdr" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">XDR</Link></li>
+              <li><Link to="/solucao/edr" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">EDR</Link></li>
+              <li><Link to="/solucao/mdr" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">MDR</Link></li>
+              <li><Link to="/solucao/dlp" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">DLP</Link></li>
+              <li><Link to="/solucao/email-security" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Segurança de E-mail</Link></li>
+              <li><Link to="/solucao/sat" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">SAT</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold text-sm mb-4 text-background/90">Proteção & Operação</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/solucao/backup" className="text-background/60 hover:text-accent transition-colors">Backup</Link></li>
-              <li><Link to="/solucao/backup-m365" className="text-background/60 hover:text-accent transition-colors">Backup Microsoft 365</Link></li>
-              <li><Link to="/solucao/disaster-recovery" className="text-background/60 hover:text-accent transition-colors">Disaster Recovery</Link></li>
-              <li><Link to="/solucao/rmm" className="text-background/60 hover:text-accent transition-colors">RMM</Link></li>
-              <li><Link to="/solucao/psa" className="text-background/60 hover:text-accent transition-colors">PSA</Link></li>
+              <li><Link to="/solucao/backup" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Backup</Link></li>
+              <li><Link to="/solucao/backup-m365" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Backup Microsoft 365</Link></li>
+              <li><Link to="/solucao/disaster-recovery" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Disaster Recovery</Link></li>
+              <li><Link to="/solucao/rmm" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">RMM</Link></li>
+              <li><Link to="/solucao/psa" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">PSA</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold text-sm mb-4 text-background/90">Legal</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/privacidade" className="text-background/60 hover:text-accent transition-colors">Política de Privacidade</Link></li>
-              <li><Link to="/lgpd" className="text-background/60 hover:text-accent transition-colors">LGPD</Link></li>
-              <li><Link to="/ouvidoria" className="text-background/60 hover:text-accent transition-colors">Ouvidoria</Link></li>
+              <li><Link to="/privacidade" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Política de Privacidade</Link></li>
+              <li><Link to="/lgpd" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">LGPD</Link></li>
+              <li><Link to="/ouvidoria" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">Ouvidoria</Link></li>
             </ul>
           </div>
 
@@ -53,13 +53,13 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-accent" />
-                <a href="mailto:contato@thebestcloud.com.br" className="text-background/60 hover:text-accent transition-colors">
+                <a href="mailto:contato@thebestcloud.com.br" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">
                   contato@thebestcloud.com.br
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-accent" />
-                <a href="tel:+5591989696415" className="text-background/60 hover:text-accent transition-colors">
+                <a href="tel:+5591989696415" className="inline-flex items-center min-h-11 md:min-h-0 text-background/60 hover:text-accent transition-colors">
                   (91) 98969-6415
                 </a>
               </li>

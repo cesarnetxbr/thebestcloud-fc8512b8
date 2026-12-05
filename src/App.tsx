@@ -3,6 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import RouteMeta from "@/components/RouteMeta";
 import ScrollToTop from "@/components/ScrollToTop";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/admin/ProtectedRoute";
@@ -10,90 +12,96 @@ import AdminLayout from "@/components/admin/AdminLayout";
 import ClientLayout from "@/components/client/ClientLayout";
 import ClientProtectedRoute from "@/components/client/ClientProtectedRoute";
 import Index from "./pages/Index";
-import SolutionPage from "./pages/SolutionPage";
-import TrialPage from "./pages/TrialPage";
-import NotFound from "./pages/NotFound";
-import Login from "./pages/admin/Login";
-import Signup from "./pages/admin/Signup";
-import ForgotPassword from "./pages/admin/ForgotPassword";
-import ResetPassword from "./pages/admin/ResetPassword";
-import Dashboard from "./pages/admin/Dashboard";
-import Customers from "./pages/admin/Customers";
-import Skus from "./pages/admin/Skus";
-import Invoices from "./pages/admin/Invoices";
-import InvoiceDashboard from "./pages/admin/InvoiceDashboard";
-import InvoiceCost from "./pages/admin/InvoiceCost";
-import InvoiceSale from "./pages/admin/InvoiceSale";
-import InvoiceCostDetail from "./pages/admin/InvoiceCostDetail";
-import InvoiceSaleDetail from "./pages/admin/InvoiceSaleDetail";
-import CostTables from "./pages/admin/CostTables";
-import SaleTables from "./pages/admin/SaleTables";
-import Settings from "./pages/admin/Settings";
-import Connections from "./pages/admin/Connections";
-import Tenants from "./pages/admin/Tenants";
-import AcronisBilling from "./pages/admin/AcronisBilling";
-import TrialClientsPage from "./pages/admin/TrialClients";
-import AuditLogs from "./pages/admin/AuditLogs";
-import Tickets from "./pages/admin/Tickets";
-import SupportSchedule from "./pages/admin/SupportSchedule";
-import CommercialRequests from "./pages/admin/CommercialRequests";
-import UsersPage from "./pages/admin/Users";
-import FinancialSummary from "./pages/admin/financial/FinancialSummary";
-import CFOPanel from "./pages/admin/financial/CFOPanel";
-import DRECaixa from "./pages/admin/financial/DRECaixa";
-import Revenues from "./pages/admin/financial/Revenues";
-import Expenses from "./pages/admin/financial/Expenses";
-import Commissions from "./pages/admin/financial/Commissions";
-import Automations from "./pages/admin/financial/Automations";
-import FinancialCategories from "./pages/admin/financial/Categories";
-import ClientLogin from "./pages/client/ClientLogin";
-import ClientSignup from "./pages/client/ClientSignup";
-import ClientDashboard from "./pages/client/ClientDashboard";
-import ClientTickets from "./pages/client/ClientTickets";
-import ClientInvoices from "./pages/client/ClientInvoices";
-import ClientServices from "./pages/client/ClientServices";
-import ClientOmbudsman from "./pages/client/ClientOmbudsman";
-import AdminOmbudsman from "./pages/admin/Ombudsman";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import CookiePolicy from "./pages/CookiePolicy";
-import LgpdRequest from "./pages/LgpdRequest";
-import Lgpd from "./pages/Lgpd";
-import PublicOmbudsman from "./pages/PublicOmbudsman";
-import KnowledgeBase from "./pages/KnowledgeBase";
-import QuoteTrackingPage from "./pages/QuoteTrackingPage";
-import BookingPage from "./pages/BookingPage";
-import Unsubscribe from "./pages/Unsubscribe";
+const SolutionPage = lazy(() => import("./pages/SolutionPage"));
+const TrialPage = lazy(() => import("./pages/TrialPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Login = lazy(() => import("./pages/admin/Login"));
+const Signup = lazy(() => import("./pages/admin/Signup"));
+const ForgotPassword = lazy(() => import("./pages/admin/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/admin/ResetPassword"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const Customers = lazy(() => import("./pages/admin/Customers"));
+const Skus = lazy(() => import("./pages/admin/Skus"));
+const Invoices = lazy(() => import("./pages/admin/Invoices"));
+const InvoiceDashboard = lazy(() => import("./pages/admin/InvoiceDashboard"));
+const InvoiceCost = lazy(() => import("./pages/admin/InvoiceCost"));
+const InvoiceSale = lazy(() => import("./pages/admin/InvoiceSale"));
+const InvoiceCostDetail = lazy(() => import("./pages/admin/InvoiceCostDetail"));
+const InvoiceSaleDetail = lazy(() => import("./pages/admin/InvoiceSaleDetail"));
+const CostTables = lazy(() => import("./pages/admin/CostTables"));
+const SaleTables = lazy(() => import("./pages/admin/SaleTables"));
+const Settings = lazy(() => import("./pages/admin/Settings"));
+const Connections = lazy(() => import("./pages/admin/Connections"));
+const Tenants = lazy(() => import("./pages/admin/Tenants"));
+const AcronisBilling = lazy(() => import("./pages/admin/AcronisBilling"));
+const TrialClientsPage = lazy(() => import("./pages/admin/TrialClients"));
+const AuditLogs = lazy(() => import("./pages/admin/AuditLogs"));
+const Tickets = lazy(() => import("./pages/admin/Tickets"));
+const SupportSchedule = lazy(() => import("./pages/admin/SupportSchedule"));
+const CommercialRequests = lazy(() => import("./pages/admin/CommercialRequests"));
+const UsersPage = lazy(() => import("./pages/admin/Users"));
+const FinancialSummary = lazy(() => import("./pages/admin/financial/FinancialSummary"));
+const CFOPanel = lazy(() => import("./pages/admin/financial/CFOPanel"));
+const DRECaixa = lazy(() => import("./pages/admin/financial/DRECaixa"));
+const Revenues = lazy(() => import("./pages/admin/financial/Revenues"));
+const Expenses = lazy(() => import("./pages/admin/financial/Expenses"));
+const Commissions = lazy(() => import("./pages/admin/financial/Commissions"));
+const Automations = lazy(() => import("./pages/admin/financial/Automations"));
+const FinancialCategories = lazy(() => import("./pages/admin/financial/Categories"));
+const ClientLogin = lazy(() => import("./pages/client/ClientLogin"));
+const ClientSignup = lazy(() => import("./pages/client/ClientSignup"));
+const ClientDashboard = lazy(() => import("./pages/client/ClientDashboard"));
+const ClientTickets = lazy(() => import("./pages/client/ClientTickets"));
+const ClientInvoices = lazy(() => import("./pages/client/ClientInvoices"));
+const ClientServices = lazy(() => import("./pages/client/ClientServices"));
+const ClientOmbudsman = lazy(() => import("./pages/client/ClientOmbudsman"));
+const AdminOmbudsman = lazy(() => import("./pages/admin/Ombudsman"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
+const LgpdRequest = lazy(() => import("./pages/LgpdRequest"));
+const Lgpd = lazy(() => import("./pages/Lgpd"));
+const PublicOmbudsman = lazy(() => import("./pages/PublicOmbudsman"));
+const KnowledgeBase = lazy(() => import("./pages/KnowledgeBase"));
+const QuoteTrackingPage = lazy(() => import("./pages/QuoteTrackingPage"));
+const BookingPage = lazy(() => import("./pages/BookingPage"));
+const Unsubscribe = lazy(() => import("./pages/Unsubscribe"));
 import CookieConsentBanner from "./components/CookieConsentBanner";
-import LgpdDashboard from "./pages/admin/lgpd/LgpdDashboard";
-import LgpdRopa from "./pages/admin/lgpd/LgpdRopa";
-import LgpdConsents from "./pages/admin/lgpd/LgpdConsents";
-import LgpdRequests from "./pages/admin/lgpd/LgpdRequests";
-import LgpdIncidents from "./pages/admin/lgpd/LgpdIncidents";
-import Quotes from "./pages/admin/Quotes";
-import CRMDashboard from "./pages/admin/crm/CRMDashboard";
-import CRMPipeline from "./pages/admin/crm/CRMPipeline";
-import CRMLeads from "./pages/admin/crm/CRMLeads";
-import CRMAgenda from "./pages/admin/crm/CRMAgenda";
-import CRMChat from "./pages/admin/crm/CRMChat";
-import CRMChatSettings from "./pages/admin/crm/CRMChatSettings";
-import CRMWhatsAppConnect from "./pages/admin/crm/CRMWhatsAppConnect";
-import CRMChatbot from "./pages/admin/crm/CRMChatbot";
-import CRMMarketingDashboard from "./pages/admin/crm/CRMMarketingDashboard";
-import CRMWhatsAppMetrics from "./pages/admin/crm/CRMWhatsAppMetrics";
-import MarketingDashboard from "./pages/admin/marketing/MarketingDashboard";
-import EmailCampaigns from "./pages/admin/marketing/EmailCampaigns";
-import EmailLists from "./pages/admin/marketing/EmailLists";
-import EmailTemplates from "./pages/admin/marketing/EmailTemplates";
-import SmsDashboard from "./pages/admin/sms/SmsDashboard";
-import SmsCampaigns from "./pages/admin/sms/SmsCampaigns";
-import SmsContacts from "./pages/admin/sms/SmsContacts";
-import SmsTemplates from "./pages/admin/sms/SmsTemplates";
-import AnalyticsDashboard from "./pages/admin/analytics/AnalyticsDashboard";
-import Unauthorized from "./pages/admin/Unauthorized";
-import Documentation from "./pages/admin/Documentation";
+const LgpdDashboard = lazy(() => import("./pages/admin/lgpd/LgpdDashboard"));
+const LgpdRopa = lazy(() => import("./pages/admin/lgpd/LgpdRopa"));
+const LgpdConsents = lazy(() => import("./pages/admin/lgpd/LgpdConsents"));
+const LgpdRequests = lazy(() => import("./pages/admin/lgpd/LgpdRequests"));
+const LgpdIncidents = lazy(() => import("./pages/admin/lgpd/LgpdIncidents"));
+const Quotes = lazy(() => import("./pages/admin/Quotes"));
+const CRMDashboard = lazy(() => import("./pages/admin/crm/CRMDashboard"));
+const CRMPipeline = lazy(() => import("./pages/admin/crm/CRMPipeline"));
+const CRMLeads = lazy(() => import("./pages/admin/crm/CRMLeads"));
+const CRMAgenda = lazy(() => import("./pages/admin/crm/CRMAgenda"));
+const CRMChat = lazy(() => import("./pages/admin/crm/CRMChat"));
+const CRMChatSettings = lazy(() => import("./pages/admin/crm/CRMChatSettings"));
+const CRMWhatsAppConnect = lazy(() => import("./pages/admin/crm/CRMWhatsAppConnect"));
+const CRMChatbot = lazy(() => import("./pages/admin/crm/CRMChatbot"));
+const CRMMarketingDashboard = lazy(() => import("./pages/admin/crm/CRMMarketingDashboard"));
+const CRMWhatsAppMetrics = lazy(() => import("./pages/admin/crm/CRMWhatsAppMetrics"));
+const MarketingDashboard = lazy(() => import("./pages/admin/marketing/MarketingDashboard"));
+const EmailCampaigns = lazy(() => import("./pages/admin/marketing/EmailCampaigns"));
+const EmailLists = lazy(() => import("./pages/admin/marketing/EmailLists"));
+const EmailTemplates = lazy(() => import("./pages/admin/marketing/EmailTemplates"));
+const SmsDashboard = lazy(() => import("./pages/admin/sms/SmsDashboard"));
+const SmsCampaigns = lazy(() => import("./pages/admin/sms/SmsCampaigns"));
+const SmsContacts = lazy(() => import("./pages/admin/sms/SmsContacts"));
+const SmsTemplates = lazy(() => import("./pages/admin/sms/SmsTemplates"));
+const AnalyticsDashboard = lazy(() => import("./pages/admin/analytics/AnalyticsDashboard"));
+const Unauthorized = lazy(() => import("./pages/admin/Unauthorized"));
+const Documentation = lazy(() => import("./pages/admin/Documentation"));
 import { useAnalyticsTracker } from "./hooks/useAnalyticsTracker";
 
 const queryClient = new QueryClient();
+
+const PageFallback = () => (
+  <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-label="Carregando">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 const AnalyticsTracker = () => { useAnalyticsTracker(); return null; };
 
@@ -104,9 +112,11 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <RouteMeta />
         <AnalyticsTracker />
         <AuthProvider>
           <CookieConsentBanner />
+          <Suspense fallback={<PageFallback />}>
           <Routes>
             {/* Landing page pública */}
             <Route path="/" element={<Index />} />
@@ -219,6 +229,7 @@ const App = () => (
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

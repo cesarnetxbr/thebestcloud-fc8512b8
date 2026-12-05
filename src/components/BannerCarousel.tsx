@@ -221,16 +221,21 @@ const BannerCarousel = () => {
       </button>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 pb-6">
+      <div className="flex justify-center pb-4">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
-            className={`h-2.5 rounded-full transition-all ${
-              i === current ? "w-8 bg-accent" : "w-2.5 bg-primary-foreground/30"
-            }`}
-            aria-label={`Slide ${i + 1}`}
-          />
+            className="group flex h-11 min-w-11 items-center justify-center px-1"
+            aria-label={`Ir para o slide ${i + 1} de ${slides.length}`}
+            aria-current={i === current ? "true" : undefined}
+          >
+            <span
+              className={`block h-2.5 rounded-full transition-all ${
+                i === current ? "w-8 bg-accent" : "w-2.5 bg-primary-foreground/30 group-hover:bg-primary-foreground/50"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

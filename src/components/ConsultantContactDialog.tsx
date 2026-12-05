@@ -86,6 +86,8 @@ const ConsultantContactDialog = ({ open, onOpenChange, origin = "landing" }: Pro
             <Label htmlFor="cl-name">Nome completo *</Label>
             <Input
               id="cl-name"
+              name="name"
+              autoComplete="name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Seu nome"
@@ -97,7 +99,10 @@ const ConsultantContactDialog = ({ open, onOpenChange, origin = "landing" }: Pro
             <Label htmlFor="cl-phone">Telefone (WhatsApp) *</Label>
             <Input
               id="cl-phone"
+              name="tel"
+              autoComplete="tel"
               type="tel"
+              inputMode="tel"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="(11) 91234-5678"
@@ -109,6 +114,8 @@ const ConsultantContactDialog = ({ open, onOpenChange, origin = "landing" }: Pro
             <Label htmlFor="cl-email">E-mail *</Label>
             <Input
               id="cl-email"
+              name="email"
+              autoComplete="email"
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -121,6 +128,8 @@ const ConsultantContactDialog = ({ open, onOpenChange, origin = "landing" }: Pro
             <Label htmlFor="cl-company">Nome da empresa *</Label>
             <Input
               id="cl-company"
+              name="organization"
+              autoComplete="organization"
               value={form.company}
               onChange={(e) => setForm({ ...form, company: e.target.value })}
               placeholder="Sua empresa"
@@ -143,7 +152,11 @@ const ConsultantContactDialog = ({ open, onOpenChange, origin = "landing" }: Pro
             )}
           </Button>
           <p className="text-xs text-muted-foreground text-center">
-            Ao enviar, você concorda com nossa Política de Privacidade (LGPD).
+            Ao enviar, você concorda com nossa{" "}
+            <a href="/privacidade" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
+              Política de Privacidade
+            </a>{" "}
+            (LGPD).
           </p>
         </form>
       </DialogContent>
