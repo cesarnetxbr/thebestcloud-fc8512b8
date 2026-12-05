@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import RouteMeta from "@/components/RouteMeta";
+import { BrandProvider } from "@/contexts/BrandContext";
 import ScrollToTop from "@/components/ScrollToTop";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/admin/ProtectedRoute";
@@ -92,6 +93,7 @@ const SmsContacts = lazy(() => import("./pages/admin/sms/SmsContacts"));
 const SmsTemplates = lazy(() => import("./pages/admin/sms/SmsTemplates"));
 const AnalyticsDashboard = lazy(() => import("./pages/admin/analytics/AnalyticsDashboard"));
 const Unauthorized = lazy(() => import("./pages/admin/Unauthorized"));
+const BrandSettings = lazy(() => import("./pages/admin/BrandSettings"));
 const Documentation = lazy(() => import("./pages/admin/Documentation"));
 import { useAnalyticsTracker } from "./hooks/useAnalyticsTracker";
 
@@ -107,6 +109,7 @@ const AnalyticsTracker = () => { useAnalyticsTracker(); return null; };
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <BrandProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -165,6 +168,7 @@ const App = () => (
               <Route path="acronis-billing" element={<AcronisBilling />} />
               <Route path="trial-clients" element={<TrialClientsPage />} />
               <Route path="settings" element={<Settings />} />
+              <Route path="marca" element={<BrandSettings />} />
               <Route path="audit-logs" element={<AuditLogs />} />
               <Route path="tickets" element={<Tickets />} />
               <Route path="support-schedule" element={<SupportSchedule />} />
@@ -233,6 +237,7 @@ const App = () => (
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
+    </BrandProvider>
   </QueryClientProvider>
 );
 

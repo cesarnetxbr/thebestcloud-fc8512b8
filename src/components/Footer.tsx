@@ -1,4 +1,4 @@
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-10">
           <div className="lg:col-span-1">
-            <img src={logo} alt="The Best Cloud" className="h-10 w-auto mb-4 brightness-0 invert" />
+            <BrandLogo className="h-10 w-auto mb-4 brightness-0 invert" />
             <p className="text-background/70 text-sm leading-relaxed max-w-sm">
               Soluções completas de ciberproteção para empresas. Segurança, backup e continuidade de negócios em uma única plataforma.
             </p>

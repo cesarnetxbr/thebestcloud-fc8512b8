@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { Plus, Eye, Trash2, FileText, Download, Search, X, Pencil, Copy, History, ArrowUp, ArrowDown } from "lucide-react";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import PaymentConditionsCard, {
   type PaymentMethod,
@@ -1066,7 +1066,7 @@ const Quotes = () => {
               {/* Header */}
               <div className="flex items-start justify-between border-b-4 border-[#1a365d] pb-4">
                 <div>
-                  <img src={logo} alt={companyInfo?.nome_fantasia || "The Best Cloud"} className="h-24 w-auto mb-2 object-contain" style={{ imageRendering: "auto" }} />
+                  <BrandLogo alt={companyInfo?.nome_fantasia || "The Best Cloud"} className="h-24 w-auto mb-2 object-contain" style={{ imageRendering: "auto" }} />
                   <p className="text-xs text-gray-500">{companyInfo?.slogan || "Soluções em Cloud e Cybersegurança"}</p>
                 </div>
                 <div className="text-right text-sm">

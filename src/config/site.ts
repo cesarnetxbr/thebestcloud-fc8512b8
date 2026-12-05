@@ -1,5 +1,8 @@
-/** Nome da marca usado em todos os títulos de aba. Troque aqui para mudar no site inteiro. */
+/**
+ * Nome padrão da marca. O nome em uso vem da página "Marca" do painel (tabela brand_settings);
+ * este valor só vale enquanto ela carrega ou se não houver configuração salva.
+ */
 export const SITE_NAME = "The Best Cloud";
 
-export const formatPageTitle = (subject?: string) =>
-  subject ? `${subject} | ${SITE_NAME}` : SITE_NAME;
+export const formatPageTitle = (subject?: string, siteName: string = SITE_NAME) =>
+  subject ? `${subject} | ${siteName}` : siteName;

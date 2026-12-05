@@ -187,6 +187,43 @@ export type Database = {
         }
         Relationships: []
       }
+      brand_settings: {
+        Row: {
+          accent_color: string
+          body_font: string
+          heading_font: string
+          id: number
+          logo_url: string | null
+          primary_color: string
+          site_name: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accent_color?: string
+          body_font?: string
+          heading_font?: string
+          id?: number
+          logo_url?: string | null
+          primary_color?: string
+          site_name?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          accent_color?: string
+          body_font?: string
+          heading_font?: string
+          id?: number
+          logo_url?: string | null
+          primary_color?: string
+          site_name?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           assigned_to: string | null

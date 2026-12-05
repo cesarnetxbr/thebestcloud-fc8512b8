@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldX } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 
 const Unauthorized = () => {
   const { signOut } = useAuth();
@@ -14,7 +14,7 @@ const Unauthorized = () => {
       <Card className="w-full max-w-md shadow-strong text-center">
         <CardHeader className="space-y-4">
           <div className="flex justify-center">
-            <img src={logo} alt="The Best Cloud" className="h-12 w-auto" />
+            <BrandLogo className="h-12 w-auto" />
           </div>
           <div className="flex justify-center">
             <ShieldX className="h-16 w-16 text-destructive" />

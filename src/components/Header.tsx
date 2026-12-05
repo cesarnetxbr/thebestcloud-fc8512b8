@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 
 const menuItems = [
   { label: "Início", href: "/" },
@@ -107,7 +107,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           <div className="flex items-center gap-3 min-w-0">
             <Link to="/" className="flex items-center gap-2 shrink-0">
-              <img src={logo} alt="The Best Cloud" className="h-14 md:h-16 w-auto" />
+              <BrandLogo className="h-14 md:h-16 w-auto" />
             </Link>
             <Button asChild size="sm" className="inline-flex shrink-0 bg-green-600 hover:bg-green-700 text-white text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full animate-pulse">
               <Link to="/teste-gratis">🎁 Teste 14 Dias Grátis</Link>

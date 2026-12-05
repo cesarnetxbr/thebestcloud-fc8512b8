@@ -178,3 +178,13 @@ All colors MUST be HSL.
     break-inside: avoid;
   }
 }
+
+/* Fontes da marca (definidas na página "Marca" do painel) */
+@layer base {
+  body {
+    font-family: var(--font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading, var(--font-body, ui-sans-serif, system-ui, sans-serif));
+  }
+}

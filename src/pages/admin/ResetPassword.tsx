@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 import { Eye, EyeOff } from "lucide-react";
 
 const ResetPassword = () => {
@@ -70,7 +70,7 @@ const ResetPassword = () => {
       <Card className="w-full max-w-md shadow-strong">
         <CardHeader className="text-center space-y-4">
           <div className="flex justify-center">
-            <img src={logo} alt="The Best Cloud" className="h-12 w-auto" />
+            <BrandLogo className="h-12 w-auto" />
           </div>
           <CardTitle className="text-2xl">Redefinir Senha</CardTitle>
           <CardDescription>Insira sua nova senha abaixo.</CardDescription>

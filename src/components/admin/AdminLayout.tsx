@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import BrandLogo from "@/components/BrandLogo";
 import {
+  Palette,
   LayoutDashboard,
   Receipt,
   Users,
@@ -223,6 +224,7 @@ const navSections: NavSection[] = [
   {
     items: [
       { label: "Configurações", icon: Settings, path: "/admin/settings", module: "configuracoes" },
+      { label: "Marca", icon: Palette, path: "/admin/marca", module: "configuracoes" },
       { label: "Auditoria", icon: ClipboardList, path: "/admin/audit-logs", module: "auditoria" },
       { label: "Documentação", icon: BookOpen, path: "/admin/documentacao", module: "configuracoes" },
     ],
@@ -325,7 +327,7 @@ const AdminLayout = () => {
         )}
       >
         <div className="p-6 flex items-center justify-between border-b border-primary-foreground/10">
-          <img src={logo} alt="The Best Cloud" className="h-8 w-auto brightness-0 invert" />
+          <BrandLogo className="h-8 w-auto brightness-0 invert" />
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-primary-foreground/70 hover:text-primary-foreground">
             <X className="h-5 w-5" />
           </button>
