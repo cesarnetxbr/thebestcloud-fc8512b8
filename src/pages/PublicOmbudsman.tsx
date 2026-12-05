@@ -134,9 +134,9 @@ const PublicOmbudsman = () => {
       <div className="max-w-5xl mx-auto px-4 py-10 space-y-8">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link to="/">
-              <Button variant="ghost" size="icon"><ArrowLeft className="h-5 w-5" /></Button>
-            </Link>
+            <Button asChild variant="ghost" size="icon">
+              <Link to="/" aria-label="Voltar ao início"><ArrowLeft className="h-5 w-5" /></Link>
+            </Button>
             <div>
               <h1 className="text-3xl font-bold text-foreground">Ouvidoria</h1>
               <p className="text-muted-foreground">Selecione o tipo de manifestação que deseja registrar</p>

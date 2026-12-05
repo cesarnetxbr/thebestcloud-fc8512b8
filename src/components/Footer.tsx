@@ -23,7 +23,7 @@ const Footer = () => {
               <li><Link to="/solucao/edr" className="text-background/60 hover:text-accent transition-colors">EDR</Link></li>
               <li><Link to="/solucao/mdr" className="text-background/60 hover:text-accent transition-colors">MDR</Link></li>
               <li><Link to="/solucao/dlp" className="text-background/60 hover:text-accent transition-colors">DLP</Link></li>
-              <li><Link to="/solucao/email-security" className="text-background/60 hover:text-accent transition-colors">Email Security</Link></li>
+              <li><Link to="/solucao/email-security" className="text-background/60 hover:text-accent transition-colors">Segurança de E-mail</Link></li>
               <li><Link to="/solucao/sat" className="text-background/60 hover:text-accent transition-colors">SAT</Link></li>
             </ul>
           </div>

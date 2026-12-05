@@ -20,9 +20,9 @@ const SolutionPage = () => {
         <div className="flex-1 flex items-center justify-center pt-20">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4 text-foreground">Solução não encontrada</h1>
-            <Link to="/">
-              <Button variant="outline">Voltar ao início</Button>
-            </Link>
+            <Button asChild variant="outline">
+              <Link to="/">Voltar ao início</Link>
+            </Button>
           </div>
         </div>
         <Footer />

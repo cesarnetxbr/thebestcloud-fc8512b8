@@ -3,6 +3,8 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
@@ -207,7 +209,8 @@ const TrialPage = () => {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24 md:pt-28">
+        <Header />
         <Card className="w-full max-w-md text-center">
           <CardContent className="pt-8 pb-8 space-y-4">
             <CheckCircle className="h-16 w-16 text-primary mx-auto" />
@@ -216,12 +219,12 @@ const TrialPage = () => {
               Em breve nossa equipe entrará em contato para configurar seu teste gratuito de 14 dias.
             </p>
             <div className="pt-4">
-              <Link to="/">
-                <Button variant="outline">
+              <Button asChild variant="outline">
+                <Link to="/">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Voltar ao site
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -230,7 +233,8 @@ const TrialPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 pt-24 md:pt-28">
+      <Header />
       <Card className="w-full max-w-lg">
         <CardHeader className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
@@ -250,27 +254,56 @@ const TrialPage = () => {
             </div>
           </div>
 
+          <div className="space-y-1.5">
+          <Label htmlFor="trial-name">Nome completo *</Label>
           <Input
+            id="trial-name"
+            name="name"
+            autoComplete="name"
+            required
             placeholder="Nome completo *"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
+          </div>
+          <div className="space-y-1.5">
+          <Label htmlFor="trial-email">E-mail *</Label>
           <Input
+            id="trial-email"
+            name="email"
+            autoComplete="email"
+            required
             type="email"
             placeholder="E-mail *"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
+          </div>
+          <div className="space-y-1.5">
+          <Label htmlFor="trial-phone">WhatsApp *</Label>
           <Input
+            id="trial-phone"
+            name="tel"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
             placeholder="WhatsApp * (xx) xxxxx-xxxx"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: formatPhone(e.target.value) })}
           />
+          </div>
+          <div className="space-y-1.5">
+          <Label htmlFor="trial-doc">CPF/CNPJ (opcional)</Label>
           <Input
+            id="trial-doc"
+            name="cpf_cnpj"
+            autoComplete="off"
             placeholder="CPF/CNPJ (opcional)"
             value={form.cpf_cnpj}
             onChange={(e) => setForm({ ...form, cpf_cnpj: formatCpfCnpj(e.target.value) })}
           />
+          </div>
 
           <div className="space-y-3">
             <label className="text-sm font-medium text-foreground block">Como deseja receber o acesso? *</label>

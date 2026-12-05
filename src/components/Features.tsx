@@ -51,11 +51,9 @@ const Features = () => {
               <CardContent className="p-6 flex flex-col h-full">
                 <h3 className="text-base font-bold mb-2 text-foreground">{solution.subtitle || solution.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">{solution.heroDescription}</p>
-                <Link to={`/solucao/${solution.slug}`}>
-                  <Button variant="outline" size="sm" className="w-full">
-                    Saiba mais
-                  </Button>
-                </Link>
+                <Button asChild variant="outline" size="sm" className="w-full">
+                  <Link to={`/solucao/${solution.slug}`}>Saiba mais</Link>
+                </Button>
               </CardContent>
             </Card>
           ))}
