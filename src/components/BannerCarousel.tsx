@@ -9,7 +9,7 @@ const slides = [
     title: "Seus Dados Seguros.",
     titleAccent: "Sempre Protegidos.",
     description:
-      "O BestBackup Cloud da The Best Cloud garante backup automático, criptografado e recuperação em 1 clique. Proteja sua empresa contra perda de dados, ransomware e tempo de parada.",
+      "O BestBackup, da The Best Cloud, garante backup automático, criptografado e recuperação em 1 clique. Proteja sua empresa contra perda de dados, ransomware e tempo de parada.",
     badges: [
       { icon: Shield, label: "Criptografia AES-256" },
       { icon: Lock, label: "Conformidade LGPD" },
