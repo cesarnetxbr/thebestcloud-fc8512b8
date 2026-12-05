@@ -114,7 +114,7 @@ const ClientTickets = () => {
           `Horário disponível: ${trialForm.available_time}`,
           ``,
           `🎁 Benefícios do teste:`,
-          `• 15 dias de teste gratuito`,
+          `• 14 dias de teste gratuito`,
           `• 50 GB de espaço`,
           `• 1 licença desktop inclusa`,
         ].filter(Boolean).join("\n");
@@ -203,7 +203,7 @@ const ClientTickets = () => {
                     </div>
                     <div className="flex items-start gap-2 text-sm text-muted-foreground">
                       <Info className="h-4 w-4 mt-0.5 shrink-0" />
-                      <p>Você terá <strong>15 dias de teste</strong> com direito a <strong>50 GB de espaço</strong> e <strong>1 licença desktop</strong>.</p>
+                      <p>Você terá <strong>14 dias de teste</strong> com direito a <strong>50 GB de espaço</strong> e <strong>1 licença desktop</strong>.</p>
                     </div>
                   </div>
 

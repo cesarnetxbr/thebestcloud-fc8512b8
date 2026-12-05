@@ -138,7 +138,7 @@ const TrialPage = () => {
         slotInfo ? `Horário agendado: ${slotInfo}` : null,
         ``,
         `🎁 Benefícios do teste:`,
-        `• 15 dias de teste gratuito`,
+        `• 14 dias de teste gratuito`,
         `• 50 GB de espaço`,
         `• 1 licença desktop inclusa`,
       ].filter(Boolean).join("\n");
@@ -247,7 +247,7 @@ const TrialPage = () => {
             <div className="flex items-start gap-2 text-sm text-muted-foreground">
               <Info className="h-4 w-4 mt-0.5 shrink-0" />
               <p>
-                Você terá <strong className="text-foreground">15 dias de teste</strong> com direito a{" "}
+                Você terá <strong className="text-foreground">14 dias de teste</strong> com direito a{" "}
                 <strong className="text-foreground">50 GB de espaço</strong> e{" "}
                 <strong className="text-foreground">1 licença desktop</strong>.
               </p>
